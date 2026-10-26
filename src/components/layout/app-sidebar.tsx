@@ -1,0 +1,172 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  LayoutGrid,
+  Music2,
+  Folder,
+  Users,
+  CreditCard,
+  SunMedium,
+  LogOut,
+} from "lucide-react";
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
+
+import Image from "next/image";
+import AllImages from "@/assets/AllImages";
+
+type NavGroup = {
+  title: string;
+  items: {
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+    href: string;
+  }[];
+};
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: "CONTENT",
+    items: [
+      { label: "Overview", icon: LayoutGrid, href: "/dashboard/overview" },
+      {
+        label: "Meditation & Breathing",
+        icon: Music2,
+        href: "/dashboard/meditation",
+      },
+      { label: "Categories", icon: Folder, href: "/dashboard/categories" },
+    ],
+  },
+  {
+    title: "PEOPLE",
+    items: [{ label: "Users", icon: Users, href: "/dashboard/users" }],
+  },
+  {
+    title: "REVENUE",
+    items: [{ label: "Earnings", icon: CreditCard, href: "/dashboard/earnings" }],
+  },
+  {
+    title: "SYSTEM",
+    items: [{ label: "Settings", icon: SunMedium, href: "/dashboard/settings" }],
+  },
+];
+
+function isItemActive(pathname: string, href: string) {
+  if (href === "/dashboard/overview") {
+    return pathname === "/dashboard/overview" || pathname === "/dashboard";
+  }
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
+export function AppSidebar() {
+  const { state } = useSidebar();
+  const collapsed = state === "collapsed";
+  const pathname = usePathname();
+  const router = useRouter();
+
+  return (
+    <Sidebar className="sticky top-0 bg-white border-r border-[#EFEBE4]">
+      {/* Brand Header */}
+      <SidebarHeader className={cn("pt-6 pb-4 px-5", collapsed && "px-2 items-center")}>
+        <Link href="/dashboard/overview" className="block focus:outline-none">
+          <Image
+            src={AllImages.logo}
+            alt="Romu logo"
+            width={96}
+            height={44}
+            priority
+            className={cn(
+              "h-auto object-contain transition-all",
+              collapsed ? "w-8" : "w-[96px]"
+            )}
+          />
+        </Link>
+      </SidebarHeader>
+
+      {/* Nav Content */}
+      <SidebarContent className="px-3 py-2 space-y-6">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title} className="space-y-1.5">
+            {!collapsed && (
+              <p className="px-3 text-[11px] font-bold tracking-[0.12em] text-stone-400 uppercase">
+                {group.title}
+              </p>
+            )}
+            <SidebarMenu>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = isItemActive(pathname, item.href);
+
+                return (
+                  <SidebarMenuItem key={item.label}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={active}
+                      tooltip={item.label}
+                    >
+                      <Link href={item.href}>
+                        <Icon className={cn("size-4 shrink-0", active ? "text-stone-900" : "text-stone-500")} />
+                        {!collapsed && (
+                          <span className={cn("truncate", active ? "text-stone-900 font-semibold" : "text-stone-600 font-medium")}>
+                            {item.label}
+                          </span>
+                        )}
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </div>
+        ))}
+      </SidebarContent>
+
+      {/* Footer Profile */}
+      <SidebarFooter className="p-3">
+        <div
+          className={cn(
+            "flex items-center gap-3 bg-[#F6F3EE] p-2 rounded-2xl border border-stone-200/50",
+            collapsed && "flex-col p-1.5"
+          )}
+        >
+          <div className="size-9 rounded-full bg-[#EBDCCB] text-[#574A3D] flex items-center justify-center font-semibold text-sm shrink-0">
+            A
+          </div>
+
+          {!collapsed && (
+            <div className="flex-1 min-w-0">
+              <p className="truncate text-sm font-semibold text-stone-900 leading-tight">
+                Amanda
+              </p>
+              <p className="truncate text-xs text-stone-500">
+                admin@romu.app
+              </p>
+            </div>
+          )}
+
+          <button
+            onClick={() => router.push("/sign-in")}
+            className="flex shrink-0 items-center justify-center rounded-lg p-1.5 text-stone-400 hover:text-stone-800 transition-colors cursor-pointer"
+            title="Log out"
+            aria-label="Log out"
+          >
+            <LogOut className="size-4" />
+          </button>
+        </div>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

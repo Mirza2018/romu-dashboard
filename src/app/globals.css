@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Local Jost Font Declarations */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  /* Base surfaces */
+  --background: #F7F5F0;
+  --foreground: #1C1917;
+
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #78716C;
+  --sidebar-accent: #F3EFEA;
+  --sidebar-accent-foreground: #1C1917;
+  --sidebar-border: #EFEBE4;
+
+  /* Titles */
+  --title: #1C1917;
+
+  /* Cards */
+  --card: #FFFFFF;
+  --card-foreground: #1C1917;
+  --card-border: #EAE5DD;
+
+  /* Table */
+  --table: #FFFFFF;
+  --table-border: #F0ECE5;
+  --table-foreground: #1C1917;
+
+  /* Filter dropdown */
+  --filter: #FFFFFF;
+  --filter-border: #E2DDD5;
+  --filter-foreground: #1C1917;
+
+  /* Status Tokens */
+  --status-published-bg: #EBF5EE;
+  --status-published-text: #2D7A58;
+  --status-published-border: #D0EAD9;
+
+  --status-draft-bg: #FDF6E3;
+  --status-draft-text: #A06C1C;
+  --status-draft-border: #F6E6BC;
+
+  /* General statuses mapped cleanly to natural palette */
+  --status-complete: #2D7A58;
+  --status-active: #2D7A58;
+  --status-pending: #A06C1C;
+  --status-failed: #E56B55;
+  --status-suspended: #D4704B;
+  --status-blocked: #B91C1C;
+  --status-open: #2D7A58;
+  --status-resolved: #2D7A58;
+  --status-rejected: #E56B55;
+  --status-paid: #2D7A58;
+  --status-delivered: #2D7A58;
+
+  /* Inputs */
+  --input: #FFFFFF;
+  --input-foreground: #1C1917;
+  --input-border: #E2DDD5;
+
+  /* Buttons */
+  --primary: #22201E;
+  --primary-foreground: #FFFFFF;
+  --cancel: #FFFFFF;
+  --cancel-foreground: #44403C;
+  --cancel-border: #E2DDD5;
+
+  /* Popover / muted / misc */
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1917;
+  --muted: #F3EFEA;
+  --muted-foreground: #78716C;
+  --accent: #D4704B;
+  --accent-foreground: #FFFFFF;
+  --destructive: #E56B55;
+  --destructive-foreground: #FFFFFF;
+  --border: #EAE5DD;
+  --ring: #D4704B;
+
+  /* Charts */
+  --chart-terracotta: #D4704B;
+  --chart-area-from: #D4704B;
+  --chart-area-to: #F7F5F0;
+  --chart-bar-1: #D4704B;
+  --chart-bar-2: #5B9B78;
+  --chart-1: #D4704B;
+  --chart-2: #5B9B78;
+  --chart-3: #DEB065;
+  --chart-4: #8C857B;
+  --chart-5: #E56B55;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-title: var(--title);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-border: var(--card-border);
+
+  --color-table: var(--table);
+  --color-table-foreground: var(--table-foreground);
+  --color-table-border: var(--table-border);
+
+  --color-filter: var(--filter);
+  --color-filter-foreground: var(--filter-foreground);
+  --color-filter-border: var(--filter-border);
+
+  --color-status-published-bg: var(--status-published-bg);
+  --color-status-published-text: var(--status-published-text);
+  --color-status-published-border: var(--status-published-border);
+  --color-status-draft-bg: var(--status-draft-bg);
+  --color-status-draft-text: var(--status-draft-text);
+  --color-status-draft-border: var(--status-draft-border);
+
+  --color-status-complete: var(--status-complete);
+  --color-status-active: var(--status-active);
+  --color-status-pending: var(--status-pending);
+  --color-status-failed: var(--status-failed);
+  --color-status-suspended: var(--status-suspended);
+  --color-status-blocked: var(--status-blocked);
+  --color-status-open: var(--status-open);
+  --color-status-resolved: var(--status-resolved);
+  --color-status-rejected: var(--status-rejected);
+  --color-status-paid: var(--status-paid);
+  --color-status-delivered: var(--status-delivered);
+
+  --color-input: var(--input);
+  --color-input-foreground: var(--input-foreground);
+  --color-input-border: var(--input-border);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cancel: var(--cancel);
+  --color-cancel-foreground: var(--cancel-foreground);
+  --color-cancel-border: var(--cancel-border);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-chart-terracotta: var(--chart-terracotta);
+  --color-chart-area-from: var(--chart-area-from);
+  --color-chart-area-to: var(--chart-area-to);
+  --color-chart-bar-1: var(--chart-bar-1);
+  --color-chart-bar-2: var(--chart-bar-2);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Jost', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+html, body, button, input, select, textarea, [data-slot] {
+  font-family: 'Jost', sans-serif !important;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  border-color: var(--border);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #DDD6CC;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #C8BFB3;
+}
+
+/* Rich Text Editor Styling */
+.ql-toolbar.ql-snow {
+  background: #FFFFFF;
+  border: 1px solid #E2DDD5 !important;
+  border-radius: 8px 8px 0 0;
+}
+
+.ql-container.ql-snow {
+  background: #FFFFFF;
+  border: 1px solid #E2DDD5 !important;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.ql-editor {
+  min-height: 240px;
+  color: #1C1917;
+}
+
+.ql-editor.ql-blank::before {
+  color: #A8A29E !important;
+}
+
+.ql-snow .ql-stroke {
+  stroke: #57534E !important;
+}
+
+.ql-snow .ql-fill {
+  fill: #57534E !important;
+}
+
+.ql-snow .ql-picker {
+  color: #1C1917 !important;
+}
+
+.ql-toolbar button.ql-active {
+  background: #F3EFEA !important;
+  border-radius: 6px;
+}
