@@ -85,46 +85,62 @@ export function AppSidebar() {
       <SidebarHeader
         className={cn(
           "pt-5 pb-3 px-4 border-b-0 h-auto",
-          collapsed && "px-1.5 items-center pt-4"
+          collapsed && "px-2 items-center justify-center pt-4"
         )}
       >
-        <div
-          className={cn(
-            "flex items-center w-full",
-            collapsed ? "flex-col gap-2.5" : "justify-between"
-          )}
-        >
-          <Link
-            href="/dashboard/overview"
-            className="block focus:outline-none"
-            title="Romu Studio"
-          >
-            <Image
-              src={AllImages.logo}
-              alt="Romu logo"
-              width={96}
-              height={44}
-              priority
-              className={cn(
-                "h-auto object-contain transition-all",
-                collapsed ? "w-7" : "w-[96px]"
-              )}
-            />
-          </Link>
-
+        {collapsed ? (
+          /* Collapsed Mode: Small Logo that transforms into Open Sidebar button on hover */
           <button
             onClick={toggleSidebar}
-            className="size-8 flex items-center justify-center rounded-lg text-stone-400 hover:text-stone-800 hover:bg-[#F6F3EE] active:scale-95 transition-all cursor-pointer shrink-0"
-            title={collapsed ? "Open sidebar" : "Close sidebar"}
-            aria-label={collapsed ? "Open sidebar" : "Close sidebar"}
+            className="relative group size-10 flex items-center justify-center rounded-xl text-stone-500 hover:text-stone-900 hover:bg-[#F6F3EE] active:scale-95 transition-all cursor-pointer"
+            title="Open sidebar"
+            aria-label="Open sidebar"
           >
-            {collapsed ? (
-              <PanelLeftOpen className="size-4" />
-            ) : (
-              <PanelLeftClose className="size-4" />
-            )}
+            {/* Small Logo by default */}
+            <div className="flex items-center justify-center transition-all duration-200 group-hover:opacity-0 group-hover:scale-75">
+              <Image
+                src={AllImages.logo}
+                alt="Romu logo"
+                width={96}
+                height={44}
+                priority
+                className="w-7 h-auto object-contain"
+              />
+            </div>
+
+            {/* Open icon that takes the place of the logo on hover */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 text-stone-700">
+              <PanelLeftOpen className="size-5" />
+            </div>
           </button>
-        </div>
+        ) : (
+          /* Expanded Mode: Full Logo on Left, Close Button on Top Right */
+          <div className="flex items-center justify-between w-full">
+            <Link
+              href="/dashboard/overview"
+              className="block focus:outline-none"
+              title="Romu Studio"
+            >
+              <Image
+                src={AllImages.logo}
+                alt="Romu logo"
+                width={96}
+                height={44}
+                priority
+                className="w-[96px] h-auto object-contain transition-all"
+              />
+            </Link>
+
+            <button
+              onClick={toggleSidebar}
+              className="size-8 flex items-center justify-center rounded-lg text-stone-400 hover:text-stone-800 hover:bg-[#F6F3EE] active:scale-95 transition-all cursor-pointer shrink-0"
+              title="Close sidebar"
+              aria-label="Close sidebar"
+            >
+              <PanelLeftClose className="size-4" />
+            </button>
+          </div>
+        )}
       </SidebarHeader>
 
       {/* Nav Content */}
