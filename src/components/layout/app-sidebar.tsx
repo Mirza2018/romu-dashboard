@@ -11,6 +11,8 @@ import {
   CreditCard,
   SunMedium,
   LogOut,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 
 import {
@@ -72,28 +74,57 @@ function isItemActive(pathname: string, href: string) {
 }
 
 export function AppSidebar() {
-  const { state } = useSidebar();
+  const { state, toggleSidebar } = useSidebar();
   const collapsed = state === "collapsed";
   const pathname = usePathname();
   const router = useRouter();
 
   return (
     <Sidebar className="sticky top-0 bg-white border-r border-[#EFEBE4]">
-      {/* Brand Header */}
-      <SidebarHeader className={cn("pt-6 pb-4 px-5", collapsed && "px-2 items-center")}>
-        <Link href="/dashboard/overview" className="block focus:outline-none">
-          <Image
-            src={AllImages.logo}
-            alt="Romu logo"
-            width={96}
-            height={44}
-            priority
-            className={cn(
-              "h-auto object-contain transition-all",
-              collapsed ? "w-8" : "w-[96px]"
+      {/* Brand Header with Close/Open Option */}
+      <SidebarHeader
+        className={cn(
+          "pt-5 pb-3 px-4 border-b-0 h-auto",
+          collapsed && "px-1.5 items-center pt-4"
+        )}
+      >
+        <div
+          className={cn(
+            "flex items-center w-full",
+            collapsed ? "flex-col gap-2.5" : "justify-between"
+          )}
+        >
+          <Link
+            href="/dashboard/overview"
+            className="block focus:outline-none"
+            title="Romu Studio"
+          >
+            <Image
+              src={AllImages.logo}
+              alt="Romu logo"
+              width={96}
+              height={44}
+              priority
+              className={cn(
+                "h-auto object-contain transition-all",
+                collapsed ? "w-7" : "w-[96px]"
+              )}
+            />
+          </Link>
+
+          <button
+            onClick={toggleSidebar}
+            className="size-8 flex items-center justify-center rounded-lg text-stone-400 hover:text-stone-800 hover:bg-[#F6F3EE] active:scale-95 transition-all cursor-pointer shrink-0"
+            title={collapsed ? "Open sidebar" : "Close sidebar"}
+            aria-label={collapsed ? "Open sidebar" : "Close sidebar"}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="size-4" />
+            ) : (
+              <PanelLeftClose className="size-4" />
             )}
-          />
-        </Link>
+          </button>
+        </div>
       </SidebarHeader>
 
       {/* Nav Content */}
