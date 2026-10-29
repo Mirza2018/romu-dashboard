@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource/open-sauce-two/latin.css";
+import "@fontsource/open-sauce-two/latin-italic.css";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { NotificationsProvider } from "@/lib/notifications-store";
@@ -29,17 +31,7 @@ export default function RootLayout({
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="alternate icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="stylesheet" href="/fonts/jost.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..800;1,300..800&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="stylesheet" href="/fonts/open-sauce-two.css" />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <Toaster

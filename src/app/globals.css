@@ -1,46 +1,50 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource/open-sauce-two/latin.css";
+@import "@fontsource/open-sauce-two/latin-italic.css";
 
-/* Local Jost Font Declarations */
+/* Local Open Sauce Two Font Declarations */
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Open Sauce Two';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/open-sauce-two/open-sauce-two-latin-300-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Open Sauce Two';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/open-sauce-two/open-sauce-two-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Open Sauce Two';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/open-sauce-two/open-sauce-two-latin-500-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Open Sauce Two';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/open-sauce-two/open-sauce-two-latin-600-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Open Sauce Two';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/92zatBhPNqw73oTd4g.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/open-sauce-two/open-sauce-two-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Sauce Two';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/open-sauce-two/open-sauce-two-latin-800-normal.woff2') format('woff2');
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -216,12 +220,12 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans: 'Jost', sans-serif;
+  --font-sans: 'Open Sauce Two', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html, body, button, input, select, textarea, [data-slot] {
-  font-family: 'Jost', sans-serif !important;
+  font-family: 'Open Sauce Two', sans-serif !important;
 }
 
 body {
